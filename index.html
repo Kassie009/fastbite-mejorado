@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FastBite — Pide lo que quieras</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w2ds7sypkt");
+</script>
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w8kld4xnyj");
+</script>
+
+  </head>
+  <body>
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <img src="assets/logo.png" alt="logo" width="40">
+          <span class="brand-name">FastBite</span>
+        </div>
+        <button class="cart-pill" id="cart-pill" aria-label="Ver carrito">
+          <span class="cart-pill__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+          </span>
+          <span class="cart-pill__count" id="cart-count">0</span>
+          <span class="cart-pill__label">Mi pedido</span>
+          <span class="cart-pill__total" id="cart-pill-total">0,00 €</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <!-- PASO 1: Ver menú / Restaurantes -->
+      <section id="step-restaurante" class="panel active">
+        <div class="hero-greeting">
+          <p class="hero-sub">¿Qué se te antoja hoy?</p>
+          <h2 class="hero-title">Elige tu restaurante</h2>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-chip active" data-cat="todas">🍽️ Todos</button>
+          <button class="filter-chip" data-cat="pizza">🍕 Pizza</button>
+          <button class="filter-chip" data-cat="asiatica">🍣 Asiática</button>
+          <button class="filter-chip" data-cat="hamburguesas">🍔 Burgers</button>
+        </div>
+
+        <ul id="lista-restaurantes" class="restaurant-grid"></ul>
+      </section>
+
+      <!-- PASO 2: Menú del restaurante -->
+      <section id="step-productos" class="panel" hidden>
+        <div class="menu-header">
+          <button class="back-btn" id="btn-volver-rest">
+            <span class="back-btn__arrow">←</span>
+            <span>Restaurantes</span>
+          </button>
+          <div class="menu-hero">
+            <h2 id="titulo-restaurante">Menú</h2>
+            <p class="menu-hero__sub" id="subtitulo-restaurante">Selecciona tus platos favoritos</p>
+          </div>
+        </div>
+
+        <ul id="lista-platos" class="dish-list"></ul>
+      </section>
+
+      <!-- PASO 3: Resumen / Carrito -->
+      <section id="step-resumen" class="panel" hidden>
+        <div class="cart-header">
+          <button class="back-btn" id="btn-volver-menu">
+            <span class="back-btn__arrow">←</span>
+            <span>Seguir eligiendo</span>
+          </button>
+          <h2 class="cart-title">Tu pedido 🛍️</h2>
+        </div>
+
+        <div id="carrito-vacio" class="empty-cart" hidden>
+          <div class="empty-cart__icon">🛒</div>
+          <p>Tu carrito está vacío</p>
+          <button class="btn btn-outline" id="btn-ir-menu">Ver restaurantes</button>
+        </div>
+
+        <ul id="lista-resumen" class="summary-list"></ul>
+
+        <div class="order-footer" id="order-footer" hidden>
+          <div class="order-details">
+            <div class="order-row">
+              <span>Subtotal</span>
+              <span id="subtotal-val">0,00 €</span>
+            </div>
+            <div class="order-row">
+              <span>Envío</span>
+              <span class="free-tag">Gratis</span>
+            </div>
+            <div class="order-row order-row--total">
+              <span>Total</span>
+              <strong id="total-delivery">0,00 €</strong>
+            </div>
+          </div>
+
+          <!-- Formulario de entrega -->
+          <div class="delivery-form">
+            <h3 class="form-title">Datos de entrega</h3>
+            <div class="form-group">
+              <label for="input-nombre">Nombre</label>
+              <input type="text" id="input-nombre" placeholder="Tu nombre" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="input-direccion">Dirección</label>
+              <input type="text" id="input-direccion" placeholder="Calle, número, piso..." autocomplete="street-address" />
+            </div>
+            <div class="form-group">
+              <label for="input-tel">Teléfono</label>
+              <input type="tel" id="input-tel" placeholder="+52 664 000 0000" autocomplete="tel" />
+            </div>
+          </div>
+
+          <!-- Forma de pago -->
+          <div class="payment-form">
+            <h3 class="form-title">Forma de pago</h3>
+            <div class="payment-options">
+              <label class="payment-opt" id="pay-opt-efectivo">
+                <input type="radio" name="pago" value="efectivo" checked />
+                <span class="payment-opt__icon">💵</span>
+                <span class="payment-opt__body">
+                  <strong>Efectivo</strong>
+                  <span>Paga al recibir tu pedido</span>
+                </span>
+                <span class="payment-opt__check">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+              </label>
+              <label class="payment-opt" id="pay-opt-tarjeta">
+                <input type="radio" name="pago" value="tarjeta" />
+                <span class="payment-opt__icon">💵</span>
+                <span class="payment-opt__body">
+            <!-- Campo condicional: efectivo -->
+            <div class="form-group" id="cambio-group">
+              <label for="input-cambio">¿Con cuánto pagas?</label>
+              <input type="number" id="input-cambio" placeholder="Ej. $500" min="0" inputmode="numeric" />
+              <p class="form-hint" id="cambio-hint"></p>
+            </div>
+          </div>
+          <button type="button" id="btn-comprar" class="btn btn-cta">
+            Confirmar pedido · <span id="cta-total">0,00 €</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PASO 4: Confirmación -->
+      <section id="step-confirmacion" class="panel panel-confirm" hidden>
+        <div class="confirm-anim">
+          <div class="confirm-ring"></div>
+          <div class="confirm-emoji">✅</div>
+        </div>
+        <h2 class="confirm-title">¡Pedido enviado!</h2>
+        <p id="msg-confirm" class="confirm-msg"></p>
+        <div class="confirm-eta">
+          <span class="eta-icon">🛵</span>
+          <span>Tiempo estimado: <strong>35 min</strong></span>
+        </div>
+        <button type="button" class="btn btn-cta" id="btn-nuevo">
+          Hacer otro pedido
+        </button>
+      </section>
+
+    </main>
+
+    <!-- TOAST de producto añadido -->
+    <div class="toast" id="toast" aria-live="polite">
+      <span class="toast__icon">✓</span>
+      <span class="toast__msg" id="toast-msg"></span>
+    </div>
+
+    <!-- Partículas de confeti al añadir -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
